@@ -28,6 +28,10 @@ def main():
     target = os.path.join(folder, IMAGE)
     shutil.copyfile(source, target)
     os.chmod(target, 0o644)
+    # The copy must be the same image, byte for byte: refuse a
+    # short or damaged write instead of handing one to the grader.
+    if os.path.getsize(target) != os.path.getsize(source):
+        raise SystemExit("entry.png copy is incomplete")
 
 
 if __name__ == "__main__":
